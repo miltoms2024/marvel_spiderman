@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvel Fan Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="tarjeta-marvel">
+        <img src="spiderman.jpg" alt="Spider-Man" class="foto-heroe">
+        
+        <h1>Spider-Man</h1>
+        <p class="info-actor">🔴 <strong>Actor:</strong> Tom Holland</p>
+        <p class="cronologia">🎬 <strong>Fase Marvel:</strong> Aparece en Civil War e inicia la Saga del Multiverso.</p>
+        
+        <div id="contador-resultado" class="contador-oculto"></div>
+
+        <button class="boton-accion">CALCULAR ESTRENO</button>
+    </div>
+
+    <!-- Pantalla completa Marvel -->
+    <div id="pantalla-marvel" class="oculto">
+        <h1>ALERTA SPIDEY</h1>
+        <p id="cuenta-global"></p>
+    </div>
+
+    <!-- Spider-Man cruzando la pantalla -->
+    <img src="spidey-swing.gif" class="spidey-gif oculto" id="spideyGif">
+
+    <script src="script.js"></script>
+</body>
+</html>

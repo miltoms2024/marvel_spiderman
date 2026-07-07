@@ -1,0 +1,188 @@
+body {
+    background-color: #0a0c10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* TARJETA */
+.tarjeta-marvel {
+    background: linear-gradient(145deg, #141722, #1a1f2c);
+    padding: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0px 0px 30px rgba(226, 27, 34, 0.4);
+    text-align: left;
+    color: white;
+    width: 350px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.tarjeta-marvel:hover {
+    transform: translateY(-10px);
+}
+
+.foto-heroe {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: top;
+    border-bottom: 4px solid #e21b22;
+}
+
+h1 {
+    margin: 20px 20px 10px 20px;
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+p {
+    font-size: 1.6rem;
+    color: #a0a5b5;
+    margin: 10px 20px;
+    line-height: 1.5;
+}
+
+strong {
+    color: white;
+}
+
+.boton-accion {
+    background-color: #e21b22;
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: calc(100% - 40px);
+    margin: 20px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+}
+
+.boton-accion:hover {
+    background-color: white;
+    color: #0a0c10;
+    box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.8);
+}
+
+/* CONTADOR */
+.contador-oculto {
+    display: none;
+}
+
+.contador-visible {
+    display: block;
+    margin: 15px 20px;
+    padding: 12px;
+    background: rgba(226, 27, 34, 0.1);
+    border: 1px solid #e21b22;
+    border-radius: 8px;
+    color: #ff4a51;
+    font-size: 0.95rem;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(226, 27, 34, 0.2);
+    animation: aparecer 0.3s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* === PANTALLA COMPLETA MARVEL === */
+#pantalla-marvel {
+    position: fixed;
+    top: 40px; /* ← deja espacio para la barra del navegador */
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background:
+        url('tela_araña.avif'),
+        radial-gradient(circle at center, rgba(0, 20, 60, 0.9), rgba(0, 0, 0, 0.95));
+
+    background-size: cover;
+    background-blend-mode: overlay;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    color: #ffd700;
+    text-align: center;
+
+    z-index: 1;
+    animation: marvelFade 0.4s ease-out;
+    pointer-events: auto;
+}
+
+#pantalla-marvel.oculto {
+    display: none !important;
+}
+
+#pantalla-marvel h1::before {
+    content: "🕷️";
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 10px;
+    text-shadow: 0 0 25px #ff1e2d;
+}
+
+#pantalla-marvel h1 {
+    font-size: 3.8rem;
+    margin: 0;
+    color: rgb(130, 56, 4);
+    font-family: "Georgia", "Times New Roman", serif;
+    text-shadow:
+        0 0 10px #ffd700,
+        0 0 25px #00aaff,
+        0 0 45px #ffd700,
+        0 0 65px #00aaff;
+    letter-spacing: 3px;
+}
+
+#pantalla-marvel p {
+    color: rgb(84, 28, 2);
+    font-family: "Georgia", "Times New Roman", serif;
+    text-shadow:
+        0 0 8px #ffd700,
+        0 0 18px #00aaff,
+        0 0 28px #ffd700;
+}
+
+#pantalla-marvel:hover {
+    background:
+        url('tela_araña.avif'),
+        radial-gradient(circle at center, rgba(255, 0, 0, 0.45), rgba(0, 0, 0, 0.85));
+}
+
+/* SPIDER-MAN CRUZANDO LA PANTALLA */
+.spidey-gif {
+    position: fixed;
+    bottom: -200px;
+    left: -300px;
+    width: 400px;
+    opacity: 0.9;
+    animation: spideySwing 3s ease-out forwards;
+    z-index: 99999;
+    pointer-events: none;
+}
+
+@keyframes spideySwing {
+    0% { transform: translate(-300px, 300px) rotate(-20deg); }
+    50% { transform: translate(50vw, -200px) rotate(10deg); }
+    100% { transform: translate(110vw, 200px) rotate(25deg); }
+}
+
+/* OCULTO */
+.oculto {
+    display: none !important;
+}
